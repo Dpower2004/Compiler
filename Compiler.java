@@ -20,16 +20,17 @@ public class Compiler {
 
 
         // Trace mode enabled
-        boolean traceValue = false;
-
-        while (!traceValue) {
+        boolean trace = false;
+        boolean validAnswer = false;
+        while (!validAnswer) {
             System.out.println("Trace mode: Y/N");
-            if (in.nextLine().equalsIgnoreCase("Y")) {
-                boolean trace = true;
-                traceValue = true;
-            } else if (in.nextLine().equalsIgnoreCase("N")) {
-                boolean trace = false;
-                traceValue = true;
+            String input = in.nextLine().trim();
+            if (input.equalsIgnoreCase("Y")) {
+                trace = true;
+                validAnswer = true;
+            } else if (input.equalsIgnoreCase("N")) {
+                trace = false;
+                validAnswer = true;
             } else
                 System.out.println("Invalid input");
         }
