@@ -21,7 +21,7 @@ public class Converter {
             char c = src.charAt(pos); //grabs character at position
             pos++; //skips to next character
         }
-        add(Token.TokenType.EOF, "")
+        add(Token.TokenType.EOF, ""); //TEST
         return tokens;
     }
 
