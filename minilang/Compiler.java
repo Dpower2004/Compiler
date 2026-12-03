@@ -7,8 +7,10 @@ import java.util.Scanner;
 public class Compiler {
     public static void main(String[] args) throws FileNotFoundException {
         Scanner in = new Scanner(System.in);
-        Scanner scanFile;
+        Scanner scanFile = null;
         boolean fileFound = false;
+        String fileText = "";
+        //Checking for file validity
         while (!fileFound) {
             System.out.print("Enter a file name to be read: ");
             String fileName = in.nextLine().trim();
@@ -37,16 +39,13 @@ public class Compiler {
                 System.out.println("Invalid input");
         }
 
-        //Checking for file validity
+
         while(scanFile.hasNextLine()){
-
+            fileText += scanFile.nextLine().trim();
         }
+        Converter c = new Converter(fileText,trace);
 
 
     }
-
-
-    public Compiler(){
-        
-    }
+    
 }
