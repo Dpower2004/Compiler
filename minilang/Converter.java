@@ -15,11 +15,24 @@ public class Converter {
         this.trace = trace;
     }
 
+    //Turns characters into tokens
     public ArrayList<Token> tokenize(){
         while(pos < src.length()){
-
+            char c = src.charAt(pos); //grabs character at position
+            pos++; //skips to next character
         }
-        return null;
+        add(Token.TokenType.EOF, "")
+        return tokens;
+    }
+
+    private char lookAhead(int offset){
+        int i = pos + offset;
+        return i < src.length() ? src.charAt(i) : '\0';
+    }
+
+    private void add(Token.TokenType type, String text){
+        tokens.add(new Token(type, text, line));
+        if(trace) System.out.println("[" + type + "] " + text);
     }
 
     
