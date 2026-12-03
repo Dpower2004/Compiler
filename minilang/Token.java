@@ -1,3 +1,4 @@
+package minilang;
 
 public class Token {
 
