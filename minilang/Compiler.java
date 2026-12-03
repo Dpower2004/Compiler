@@ -1,3 +1,5 @@
+package minilang;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
@@ -5,13 +7,13 @@ import java.util.Scanner;
 public class Compiler {
     public static void main(String[] args) throws FileNotFoundException {
         Scanner in = new Scanner(System.in);
-
+        Scanner scanFile;
         boolean fileFound = false;
         while (!fileFound) {
             System.out.print("Enter a file name to be read: ");
             String fileName = in.nextLine().trim();
             try {
-                Scanner scanFile = new Scanner(new File(fileName));
+                scanFile = new Scanner(new File(fileName));
                 fileFound = true;
             } catch (FileNotFoundException e) {
                 System.out.println("File not found");
@@ -36,6 +38,11 @@ public class Compiler {
         }
 
         //Checking for file validity
+        while(scanFile.hasNextLine()){
+
+        }
+
+
     }
 
 
