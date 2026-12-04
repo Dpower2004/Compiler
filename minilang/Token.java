@@ -11,7 +11,7 @@ public class Token {
         PLUS, MINUS, MULTIPLY, DIVIDE,
         MODULUS, POWER,
 
-        ABS, SQRT, MIN, MAX, POW,
+        ABS, SQRT, MIN, MAX, POW,FACTORIAL,
 
         ASSIGN, EQUAL_EQUAL, NOT_EQUAL,
         LESS, LESS_EQUAL,
