@@ -4,6 +4,7 @@ package minilang;
 
 import java.util.ArrayList;
 
+//Step 1: Textfile data is converted into tokens.
 public class Converter {
     private final String src; // Stores source file text
     private final boolean trace; // Trace mode (on/off)
@@ -50,7 +51,7 @@ public class Converter {
         return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_';
     }
 
-    //Helper Functions
+    //Helper Methods for Converter
     private char lookAhead(int offset){
         int i = pos + offset;
         return i < src.length() ? src.charAt(i) : '\0';
