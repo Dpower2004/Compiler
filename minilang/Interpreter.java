@@ -15,7 +15,11 @@ public class Interpreter {
 
     public void run(ArrayList<Node> program) {
         for (Node statement : program) {
-            eval(statement);
+            try{
+                eval(statement);
+            } catch (MiniLangException e) {
+                throw new MiniLangException(e.getMessage() + " (line " + statement.line + ")");
+            }
         }
     }
 

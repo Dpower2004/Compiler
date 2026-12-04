@@ -45,7 +45,7 @@ public class Compiler {
         while(scanFile.hasNextLine()){
             fileText += scanFile.nextLine().trim() + "\n";
         }
-        Converter c = new Converter(fileText,trace);
+
 
         try {
             Converter converter = new Converter(fileText, trace);      // 1. text -> tokens
@@ -57,7 +57,9 @@ public class Compiler {
         } catch(MiniLangException e) {
             System.out.println("Error: " + e.getMessage());
         }
-    }
+        scanFile.close();
+        in.close();
 
+    }
 
 }

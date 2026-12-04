@@ -144,7 +144,7 @@ public class Converter {
     private void readSymbol(char c) {
         switch (c) {
             case '+': addAndMove(Token.TokenType.PLUS, "+"); break;
-            case '-':add(Token.TokenType.MINUS, "-"); break;
+            case '-': addAndMove(Token.TokenType.MINUS, "-"); break;
             case '*': addAndMove(Token.TokenType.MULTIPLY, "*"); break;
             case '/': addAndMove(Token.TokenType.DIVIDE, "/"); break;
             case '%': addAndMove(Token.TokenType.MODULUS, "%"); break;
