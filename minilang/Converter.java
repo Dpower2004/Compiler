@@ -1,6 +1,8 @@
 package minilang;
 
-import java.util.*;
+
+
+import java.util.ArrayList;
 
 public class Converter {
     private final String src; // Stores source file text
@@ -30,9 +32,21 @@ public class Converter {
         return i < src.length() ? src.charAt(i) : '\0';
     }
 
+    // add a token, then move pos past its text
+    private void addAndMove(Token.TokenType type, String text) {
+        add(type, text);
+        pos += text.length();
+    }
+
     private void add(Token.TokenType type, String text){
         tokens.add(new Token(type, text, line));
-        if(trace) System.out.println("[" + type + "] " + text);
+        if (trace) {
+            if (type == Token.TokenType.NUMBER || type == Token.TokenType.STRING || type == Token.TokenType.IDENTIFIER) {
+                System.out.println("[TOKEN] " + type + " " + text);
+            } else {
+                System.out.println("[TOKEN] " + type);
+            }
+        }
     }
 
     

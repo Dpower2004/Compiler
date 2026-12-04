@@ -2,6 +2,7 @@ package minilang;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Compiler {
@@ -19,6 +20,7 @@ public class Compiler {
                 fileFound = true;
             } catch (FileNotFoundException e) {
                 System.out.println("File not found");
+                fileName = null;
             }
         }
 
@@ -41,11 +43,21 @@ public class Compiler {
 
 
         while(scanFile.hasNextLine()){
-            fileText += scanFile.nextLine().trim();
+            fileText += scanFile.nextLine().trim() + "\n";
         }
         Converter c = new Converter(fileText,trace);
 
-
+        try {
+            Converter converter = new Converter(fileText, trace);      // 1. text -> tokens
+            ArrayList<Token> tokens = converter.tokenize();
+            Parser parser = new Parser(tokens, trace);                 // 2. tokens -> tree
+            ArrayList<Node> program = parser.parse();
+            Interpreter interpreter = new Interpreter(trace);          // 3. run the tree
+            interpreter.run(program);
+        } catch(MiniLangException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
-    
+
+
 }
