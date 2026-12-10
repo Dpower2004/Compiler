@@ -73,7 +73,7 @@ public class Interpreter {
         }
     }
 
-    // Only the chosen branch is evaluated (so "else" never runs a division by zero, etc.)
+    // Only the chosen branch runs, so the other branch can't cause an error
     private Object evalIf(Node n) {
         boolean cond = bool(eval(n.children.get(0)), "if");
         if (trace) System.out.println("[EVAL] if condition is " + cond + ", taking " + (cond ? "then" : "else") + " branch");
@@ -90,10 +90,11 @@ public class Interpreter {
         return result;
     }
 
+    // Handles operators with two sides
     private Object evalBinary(Node n) {
         String op = n.text;
 
-        // && and || stop early: the right side only runs if needed
+        // && and || skip the right side when the left side already decides the answer
         if (op.equals("&&") || op.equals("||")) {
             boolean left = bool(eval(n.children.get(0)), op);
             boolean result;
@@ -136,6 +137,7 @@ public class Interpreter {
         return result;
     }
 
+    // Runs a built-in function like abs, sqrt, min, max, pow, or factorial
     private Object evalCall(Node n) {
         ArrayList<Double> a = new ArrayList<>();
         for (Node arg : n.children) a.add(number(eval(arg), n.text));
@@ -166,21 +168,26 @@ public class Interpreter {
     }
 
     // ---------- helpers ----------
+
+    // Returns the value as a number, or throws an error if it isn't one
     private double number(Object v, String op) {
         if (v instanceof Double) return (Double) v;
         throw new MiniLangException("'" + op + "' needs a number but got " + format(v) + ".");
     }
 
+    // Returns the value as a boolean, or throws an error if it isn't one
     private boolean bool(Object v, String op) {
         if (v instanceof Boolean) return (Boolean) v;
         throw new MiniLangException("'" + op + "' needs true/false but got " + format(v) + ".");
     }
 
+    // Compares two values. Numbers compare by value, everything else by equals()
     private boolean isEqual(Object a, Object b) {
         if (a instanceof Double && b instanceof Double) return ((Double) a).doubleValue() == ((Double) b).doubleValue();
         return a.equals(b);
     }
 
+    // Joins the arguments into one string for trace output, like "3, 4"
     private String joinArgs(ArrayList<Double> a) {
         String s = "";
         for (int i = 0; i < a.size(); i++) {
@@ -190,7 +197,7 @@ public class Interpreter {
         return s;
     }
 
-    // 8.0 prints as 8, everything else prints normally
+    // Prints whole numbers without a decimal point, like 8 instead of 8.0
     private String format(Object v) {
         if (v instanceof Double) {
             double d = (Double) v;

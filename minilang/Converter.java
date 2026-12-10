@@ -18,7 +18,7 @@ public class Converter {
         this.trace = trace;
     }
 
-    //Turns characters into tokens
+    // Looks at the next character and decides which read method handles it
     public ArrayList<Token> tokenize(){
         while(pos < src.length()){
             char c = lookAhead(0);
@@ -63,6 +63,7 @@ public class Converter {
         pos += text.length();
     }
 
+    // Creates the token and prints it when trace mode is on
     private void add(Token.TokenType type, String text){
         tokens.add(new Token(type, text, line));
         if (trace) {
@@ -79,10 +80,9 @@ public class Converter {
         while (pos < src.length() && lookAhead(0) != '\n') pos++;
     }
 
-    // ---------- numbers (DFA) ----------
-    // State 0: read digits (stay here while digit)
-    // State 1: saw '.', must be followed by a digit
-    // State 2: read digits after the '.'   -> accept
+    //numbers (DFA)
+    // Reads digits, plus an optional decimal part like 3.14.
+    // A '.' only counts if a digit follows it.
     private void readNumber() {
         int start = pos;
         while (isDigit(lookAhead(0))) pos++;
@@ -94,9 +94,7 @@ public class Converter {
     }
 
     //  identifiers / keywords
-    // State 0: first char is letter or '_'
-    // State 1: keep reading letters, digits, '_'   -> accept
-    // Afterward we check if the word is a reserved keyword.
+    // Reads letters, digits, and underscores, then checks whether the word is a keyword
     private void readWord() {
         int start = pos;
         while (isLetter(lookAhead(0)) || isDigit(lookAhead(0))) pos++;
@@ -124,6 +122,7 @@ public class Converter {
     }
 
     // ---------- strings ----------
+    // Reads text between quotes. Strings can't span lines.
     private void readString() {
         pos++;                                           // skip opening quote
         int start = pos;
@@ -139,8 +138,8 @@ public class Converter {
     }
 
     // ---------- operators and punctuation ----------
-    // Multi-character operators (==, !=, <=, >=, &&, ||) peek at the NEXT character.
-    // State 0: saw '='  -> next is '=' ? EQUAL_EQUAL (accept) : ASSIGN (accept)
+    // Two-character operators (==, !=, <=, >=, &&, ||) check the next character.
+    // A single '=' is assignment, and '==' is comparison.
     private void readSymbol(char c) {
         switch (c) {
             case '+': addAndMove(Token.TokenType.PLUS, "+"); break;

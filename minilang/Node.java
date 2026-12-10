@@ -19,6 +19,7 @@
         public final int line;
         public final ArrayList<Node> children = new ArrayList<>();
 
+        // Creates a node. Any extra arguments after line become its children.
         public Node(Kind kind, String text, int line, Node... kids) {
             this.kind = kind;
             this.text = text;
@@ -26,7 +27,7 @@
             for (Node k : kids) children.add(k);
         }
 
-        // Readable form of the tree - used by trace mode.
+        // Readable form of the tree which used by trace mode.
         @Override
         public String toString() {
             switch (kind) {
@@ -51,6 +52,7 @@
             }
         }
 
+        // Adds brackets around operators so nested expressions are clear, like (1 + 2) * 3
         private String wrap(Node child) {
             if (child.kind == Kind.BINARY || child.kind == Kind.UNARY) return "(" + child + ")";
             return child.toString();
